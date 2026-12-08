@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="title">Puka Puka Fight Helper</title>
+<meta name="description" content="Find the Puka Puka Fight level you are playing in hololive Dreams, and let Fairy-Stockfish choose your moves.">
+<link rel="icon" href="img/icon.png" type="image/png">
+<script src="coi-serviceworker.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1 data-i18n="title">Puka Puka Fight Helper</h1>
+  <label class="lang"><span data-i18n="language">Language</span> <select id="lang"></select></label>
+</header>
+
+<main>
+<section id="levels-screen" class="screen levels">
+  <div class="box setup">
+    <p class="intro" data-i18n="intro"></p>
+    <div class="toolbar">
+      <span class="seg">
+        <button type="button" data-size="3">3×4</button>
+        <button type="button" data-size="4">4×4</button>
+      </span>
+      <button type="button" id="clear" data-i18n="clear"></button>
+    </div>
+    <div class="trays">
+      <div class="tray" id="tray-w"></div>
+      <div class="tray" id="tray-b"></div>
+    </div>
+    <div class="board" id="setup-board"></div>
+    <p class="hint" data-i18n="placeHint"></p>
+    <button type="button" class="skip" id="skip" data-i18n="skip"></button>
+  </div>
+
+  <div class="box list" id="list">
+    <div class="list-head">
+      <h2 data-i18n="levels"></h2>
+      <span id="count" class="muted"></span>
+      <span class="chips">
+        <button type="button" data-filter="all" data-i18n="all"></button>
+        <button type="button" data-filter="normal" data-i18n="normal"></button>
+        <button type="button" data-filter="challenge" data-i18n="challenge"></button>
+      </span>
+    </div>
+    <p id="no-fit" class="muted" data-i18n="noFit" hidden></p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="play-screen" class="screen play" hidden>
+  <div class="play-head">
+    <a href="#/" class="back" data-i18n="back"></a>
+    <h2 id="play-title"></h2>
+  </div>
+  <p class="hint" id="play-hint"></p>
+  <div class="play-layout">
+    <div class="play-board">
+      <div class="hand w" id="hand-w"><h3 data-i18n="youHold"></h3><div class="slots"></div></div>
+      <div class="board" id="play-board"></div>
+      <div class="hand b" id="hand-b"><h3 data-i18n="rivalHolds"></h3><div class="slots"></div></div>
+    </div>
+    <div class="play-side">
+      <p id="play-status" class="status"></p>
+      <div class="controls">
+        <button type="button" id="prev" data-i18n-title="prevTitle"><span>◀ </span><span data-i18n="prev"></span></button>
+        <button type="button" id="next" data-i18n-title="nextTitle"><span data-i18n="next"></span><span> ▶</span></button>
+        <button type="button" id="undo" data-i18n="undo"></button>
+        <button type="button" id="restart" data-i18n="restart" data-i18n-title="restartTitle"></button>
+      </div>
+      <section class="box engine">
+        <div class="engine-head">
+          <h3 data-i18n="engine"></h3>
+          <label id="engine-settings"><span data-i18n="think"></span> <select id="think"></select></label>
+          <button type="button" id="play-now" class="primary" data-i18n="playNow" hidden></button>
+        </div>
+        <p id="engine-msg"></p>
+        <div id="engine-out"></div>
+      </section>
+      <section class="box moves-box">
+        <h3 data-i18n="moves"></h3>
+        <ol class="moves" id="moves"></ol>
+      </section>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p data-i18n="disclaimer"></p>
+  <p id="credits"></p>
+</footer>
+</body>
+</html>
