@@ -9,7 +9,7 @@ import * as eng from './engine.js'
 
 const $ = (s) => document.querySelector(s)
 const ENGINE_SIDE = 'w'
-const THINK = [2000, 5000]
+const THINK = [2000, 5000, 15000]
 const THINK_STORE = 'pukapuka-think'
 
 // game: { level, start, startResult, plies: [{ text, info, pos, key, result, by, eval, note }], at: the moves shown }
