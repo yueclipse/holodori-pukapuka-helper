@@ -9,7 +9,7 @@ import * as eng from './engine.js'
 
 const $ = (s) => document.querySelector(s)
 const ENGINE_SIDE = 'w'
-const THINK = [2000, 5000, 15000]
+const THINK = [2000, 5000]
 const THINK_STORE = 'pukapuka-think'
 
 // game: { level, start, startResult, plies: [{ text, info, pos, key, result, by, eval, note }], at: the moves shown }
@@ -20,7 +20,7 @@ let thinking = null   // the engine's search for the latest position: { id, info
 let searchId = 0
 let drag = null
 let over = null
-let thinkMs = 5000
+let thinkMs = 2000
 
 const manual = () => eng.engine.state === 'unsupported' || eng.engine.state === 'failed'
 const latestPos = () => (game.plies.length ? game.plies.at(-1).pos : game.start)
