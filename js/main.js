@@ -1,5 +1,5 @@
-// Starts the page: the language menu, the footer, the levels, and the two screens. #/<level id> opens a level in Play;
-// anything else shows the Levels screen.
+// Starts the page: the language menu, the Dream Draw link, the footer, the levels, and the two screens. #/<level id>
+// opens a level in Play; anything else shows the Levels screen.
 import { LANGS, applyStatic, getLang, onLang, setLang, t } from './i18n.js'
 import { loadLevels } from './levels.js'
 import { initSetup } from './setup.js'
@@ -11,6 +11,7 @@ const LINKS = {
   coi: ['coi-serviceworker', 'https://github.com/gzuidhof/coi-serviceworker'],
   license: ['GPL-3.0', 'https://www.gnu.org/licenses/gpl-3.0.html'],
 }
+const DREAM_DRAW = 'https://holodori-dreamdraw.com/'
 
 let byId = new Map()
 
@@ -26,6 +27,11 @@ function credits() {
     const [text, href] = LINKS[link[1]]
     el.append(Object.assign(document.createElement('a'), { href, textContent: text, rel: 'noopener' }))
   }
+}
+
+// The header's link opens Dream Draw in the page's language: /en/, /ja/ or /zh-hant/
+function dreamDraw() {
+  $('#dreamdraw').href = `${DREAM_DRAW}${getLang().toLowerCase()}/`
 }
 
 function route() {
@@ -48,6 +54,8 @@ async function main() {
   langSel.value = getLang()
   langSel.addEventListener('change', () => setLang(langSel.value))
   applyStatic()
+  dreamDraw()
+  onLang(dreamDraw)
   credits()
   onLang(credits)
 

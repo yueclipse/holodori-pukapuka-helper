@@ -13,6 +13,7 @@ const DICT = {
   en: {
     title: 'Puka Puka Fight Helper',
     language: 'Language',
+    dreamDrawTag: 'unofficial holodori gacha companion',   // Dream Draw's own tagline, in each language as Dream Draw has it
     // levels screen
     intro: 'Place each side\'s leader where the game shows it, and the list keeps only the levels that start that way. Or pick a level straight from the list.',
     placeHint: 'Drag a leader onto the board, or tap it and then a square. Tap a placed leader twice to take it off.',
@@ -98,6 +99,7 @@ const DICT = {
   ja: {
     title: 'ぷかぷかファイト お助けツール',
     language: '言語',
+    dreamDrawTag: 'ホロドリ非公式ガチャツール',
     intro: 'ゲーム画面と同じマスに両方のリーダーを置くと、その配置で始まるレベルだけが一覧に残ります。一覧から直接選ぶこともできます。',
     placeHint: 'リーダーを盤にドラッグするか、タップしてからマスをタップします。置いたリーダーを2回タップすると外せます。',
     clear: 'クリア',
@@ -178,6 +180,7 @@ const DICT = {
   'zh-Hant': {
     title: '漂漂大亂鬥 小幫手',
     language: '語言',
+    dreamDrawTag: 'holodori 非官方抽卡小幫手',
     intro: '把雙方的隊長放到遊戲中顯示的格子，便會只顯示這樣開局的關卡。也可以直接從清單選擇關卡。',
     placeHint: '把隊長拖到棋盤上，或點選隊長再點選格子。點兩下已放置的隊長即可移除。',
     clear: '清除',

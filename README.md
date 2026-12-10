@@ -31,7 +31,7 @@ only on pages served with cross-origin isolation.
 - **coi-serviceworker** 0.1.7 by Guido Zuidhof and contributors is licensed under MIT
   ([`coi-serviceworker.LICENSE.txt`](coi-serviceworker.LICENSE.txt));
   [source](https://github.com/gzuidhof/coi-serviceworker).
-- **The piece images and the level layouts** come from hololive Dreams and belong to their owners.
+- **The piece images, the diamond icon and the level layouts** come from hololive Dreams and belong to their owners.
 
 This is an unofficial fan site and is not affiliated with or endorsed by COVER Corporation, QualiArts, Inc., or any
 hololive talents. hololive Dreams and all related assets belong to their respective owners.

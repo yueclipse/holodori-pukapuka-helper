@@ -2,12 +2,14 @@
   --bg: #f3f4f7; --fg: #1d1d22; --card: #fff; --muted: #64646e; --line: #dadae2; --soft: #ececf1;
   --you: #2ec1ff; --rival: #ff7a00;   /* the game's side colours */
   --you-ink: #0b6f9c; --rival-ink: #a84f00;
+  --dd-ink: #4d4c77; --dd-sub: #6c6c8c;   /* Dream Draw's name and tagline colours, made for white */
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #16161a; --fg: #e9e9ee; --card: #212127; --muted: #9d9da8; --line: #36363f; --soft: #2a2a31;
     --you-ink: #7fd8ff; --rival-ink: #ffaa5c;
+    --dd-ink: var(--fg); --dd-sub: var(--muted);
     color-scheme: dark;
   }
 }
@@ -33,6 +35,16 @@ select { padding: 6px 10px; }
 .top { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between;
        max-width: 1240px; margin: 0 auto; padding: 14px 16px; }
 .lang { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
+/* the link to Dream Draw: its logo pill (diamond, name, tagline), beside Language */
+.dreamdraw-row { display: flex; margin-left: auto; }
+#dreamdraw { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 16px 0 5px;
+             border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+#dreamdraw:hover { border-color: var(--muted); }
+#dreamdraw img { flex: none; width: 36px; height: 36px; }
+#dreamdraw .text { display: flex; flex-direction: column; gap: 2px; line-height: 1.15; }
+#dreamdraw .name { font-size: 15px; font-weight: 700; color: var(--dd-ink); }
+#dreamdraw .tag { font-size: 12px; color: var(--dd-sub); }
+#dreamdraw .out { margin-left: 4px; color: var(--muted); font-size: 15px; }
 main { max-width: 1240px; margin: 0 auto; padding: 0 16px 24px; }
 .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
 .hint { margin: 0; color: var(--muted); font-size: 14px; }
@@ -174,6 +186,12 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 16px 24px; }
   .play-layout { grid-template-columns: minmax(0, 1fr); }
   .play-board { justify-content: center; }
 }
+/* the Dream Draw link gets a row of its own, where the pill stays as wide as its content; the title fills the first row,
+   so Language stays beside it */
+@media (max-width: 860px) {
+  .top h1 { flex: 1 1 0; }
+  .dreamdraw-row { order: 1; flex: 1 0 100%; margin-left: 0; }
+}
 @media (max-width: 760px) {
   .levels { grid-template-columns: minmax(0, 1fr); }
   .setup { position: static; align-items: stretch; }
@@ -182,7 +200,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 16px 24px; }
   .skip { display: inline-block; }
 }
 @media (max-width: 620px) {
-  .top { padding: 12px; flex-wrap: nowrap; }
+  .top { padding: 12px; }
   .lang span { display: none; }
   main { padding: 0 12px 20px; }
   .box { padding: 12px; }
